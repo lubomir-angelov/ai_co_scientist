@@ -54,6 +54,7 @@ Prerequisites (GPU setup, model files) are covered in `DOCKER_COMPOSE.md`.
 | `ocr` | 8002 | DeepSeek-OCR document extraction |
 | `ocr-mcp` | 8003 | MCP server exposing OCR tools to agents |
 | `memory` | 8005 | Temporal knowledge-graph memory (Graphiti) |
+| `voice` | 8007 | Kokoro-82M TTS (file render + streaming) and faster-whisper STT (GPU) |
 | `falkordb` | 6379 | Graph database for memory |
 | `embeddings` | 8006 | llama.cpp embeddings (Qwen3-Embedding-0.6B, CPU) |
 | `orchestrator` | 8001 | Agent loop (opt-in: `make agent-up`; entrypoint not implemented yet) |
@@ -141,8 +142,8 @@ from an arXiv-style filename or page 1, else are left empty.
 
 The `ocr-mcp` service exposes the following tools via the MCP protocol on `http://localhost:8003/mcp`:
 
-- **`ocr_extract_pdf`** — Extract text from a base64-encoded PDF
-- **`ocr_extract_image`** — Extract text from a base64-encoded image
+- **`ocr_extract_pdf`** — Extract text from a base64-encoded PDF (`doc_id` is required)
+- **`ocr_extract_image`** — Extract text from a base64-encoded image (`doc_id` is required)
 - **`ocr_extract_file`** — Extract text from a PDF or image file on disk
 - **`ocr_health`** — Check the health of the underlying OCR service
 
